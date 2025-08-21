@@ -1,6 +1,6 @@
 0. Pre-flight
    - Ensure MCP access if required by steps below
-   - Ensure clean working tree; create a feature branch if not on one: `<BRANCH_SOURCE>`
+   - Ensure clean working tree; create a feature branch if not on one: `AIADT-58 Todo due data field`
    - Run tests and lint to establish baseline
 1. Analyze the Implementation Plan
    - Read and fully understand the implementation plan.
