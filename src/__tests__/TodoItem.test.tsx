@@ -100,4 +100,71 @@ describe('TodoItem Component', () => {
 
     expect(mockOnEditClick).toHaveBeenCalledWith(mockTodo);
   });
+
+  describe('Due date functionality', () => {
+    it('displays due date when present', () => {
+      // Use a future date that won't be affected by timezone issues
+      const futureDate = new Date(Date.now() + 86400000 * 30).toISOString(); // 30 days from now
+      const todoWithDueDate = {
+        id: '1',
+        title: 'Test Todo',
+        description: 'Test Description',
+        completed: false,
+        createdAt: new Date('2024-01-01T00:00:00.000Z'),
+        dueDate: futureDate,
+      };
+
+      render(<TodoItem todo={todoWithDueDate} onEditClick={mockOnEditClick} />);
+      // Check that due date is displayed (flexible text matching)
+      expect(screen.getByText(/Due:/)).toBeInTheDocument();
+      // Ensure it's not marked as overdue since it's a future date
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+    });
+
+    it('shows overdue badge for past due dates', () => {
+      const overdueDate = new Date('2020-01-01T00:00:00.000Z').toISOString();
+      const overdueTodo = {
+        id: '1',
+        title: 'Test Todo',
+        description: 'Test Description',
+        completed: false,
+        createdAt: new Date('2024-01-01T00:00:00.000Z'),
+        dueDate: overdueDate,
+      };
+
+      render(<TodoItem todo={overdueTodo} onEditClick={mockOnEditClick} />);
+      expect(screen.getByText('Overdue')).toBeInTheDocument();
+      expect(screen.getByTestId('overdue-chip')).toBeInTheDocument();
+    });
+
+    it('does not display due date when not present', () => {
+      const todoWithoutDueDate = {
+        id: '1',
+        title: 'Test Todo',
+        description: 'Test Description',
+        completed: false,
+        createdAt: new Date('2024-01-01T00:00:00.000Z'),
+      };
+
+      render(<TodoItem todo={todoWithoutDueDate} onEditClick={mockOnEditClick} />);
+      expect(screen.queryByText(/Due:/)).not.toBeInTheDocument();
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+    });
+
+    it('does not show overdue badge for future due dates', () => {
+      const futureDateStr = new Date(Date.now() + 86400000).toISOString(); // Tomorrow
+      const futureTodo = {
+        id: '1',
+        title: 'Test Todo',
+        description: 'Test Description',
+        completed: false,
+        createdAt: new Date('2024-01-01T00:00:00.000Z'),
+        dueDate: futureDateStr,
+      };
+
+      render(<TodoItem todo={futureTodo} onEditClick={mockOnEditClick} />);
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('overdue-chip')).not.toBeInTheDocument();
+    });
+  });
 });

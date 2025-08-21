@@ -2,9 +2,10 @@ You are reviewing answers provided to a set of previously listed open questions 
 
 ## Answers (tie each answer to its question ID):
 
-1. Question: <QUESTION_1>
-   Answer: <ANSWER_1>
-2. ...
+1. Question: Persistence memory is not implemented only planned, what session storage should be implemented for this ticket.
+   Answer: You should implement persistent memory using in-memory state only for now.
+2. Question: what date adapter and date-pickers should be added to this implementation within package.json
+   Answer: Add these dependencies as part of the ticket implementation: @mui/x-date-pickers, @date-io/date-fns, and date-fns packages.
 
 ⸻
 
@@ -26,7 +27,7 @@ You are reviewing answers provided to a set of previously listed open questions 
    - If a previous identical comment exists (same hash of content), skip posting to avoid duplicates.
 5. Verification of the updated ticket / issue
    - Review the ticket or issue again. Double check if the comment is added.
-   - Check if all the information provided in the ticket / issue and the related context (e.g. comments) are suffucient for starting the implementation
+   - Check if all the information provided in the ticket / issue and the related context (e.g. comments) are sufficient for starting the implementation
 
 ⸻
 
@@ -45,6 +46,6 @@ Open Questions / Gaps Identified:
 
 ```
 Iterative review finished.
-Link to the issue / ticket: [Insert a link to updated issue]
+Link to the issue / ticket: AIADT-58
 Ready for implementation: [Yes / No]
 ```

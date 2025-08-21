@@ -1,11 +1,13 @@
 You are a professional fullstack engineer assigned to review and assess readiness for implementation.
 
-**Jira Ticket**: <JIRA_TICKET_KEY>
+**Jira Ticket**: AIADT-58
 
 **Additional Context to review:**
 
-- <LINK_OR_PATH>
-- ...
+- @src/App.tsx
+- @src/types/Todo.ts
+- @src/components/TodoModal/TodoModal.tsx
+- @src/components/TodoList/TodoItem.tsx
 
 ## Tasks:
 
