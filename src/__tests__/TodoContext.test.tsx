@@ -112,4 +112,57 @@ describe('TodoContext', () => {
 
     expect(screen.getByTestId('todo-count').textContent).toBe('0');
   });
+
+  it('can add a todo with due date', async () => {
+    const user = userEvent.setup();
+
+    const TestComponentWithDueDate = () => {
+      const { todos, addTodo } = useTodo();
+      return (
+        <div>
+          <button
+            data-testid="add-todo-with-date"
+            onClick={() => addTodo('Test Todo', 'Test Description', '2024-12-31T00:00:00.000Z')}
+          >
+            Add Todo with Date
+          </button>
+          <div data-testid="todo-count">{todos.length}</div>
+          {todos.map(todo => (
+            <div key={todo.id}>
+              <div>{todo.title}</div>
+              <div>{todo.description}</div>
+              {todo.dueDate && <div data-testid="due-date">{todo.dueDate}</div>}
+            </div>
+          ))}
+        </div>
+      );
+    };
+
+    render(
+      <TodoProvider>
+        <TestComponentWithDueDate />
+      </TodoProvider>
+    );
+
+    await user.click(screen.getByTestId('add-todo-with-date'));
+
+    expect(screen.getByTestId('todo-count').textContent).toBe('1');
+    expect(screen.getByTestId('due-date').textContent).toBe('2024-12-31T00:00:00.000Z');
+  });
+
+  it('can add a todo without due date', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <TodoProvider>
+        <TestComponent />
+      </TodoProvider>
+    );
+
+    await user.click(screen.getByTestId('add-todo'));
+
+    expect(screen.getByTestId('todo-count').textContent).toBe('1');
+    // Due date should not be displayed when undefined
+    expect(screen.queryByTestId('due-date')).not.toBeInTheDocument();
+  });
 });
