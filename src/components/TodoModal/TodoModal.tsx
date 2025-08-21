@@ -39,6 +39,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
   const [completed, setCompleted] = useState(false);
   const [dueDate, setDueDate] = useState<Date | null>(null);
   const [titleError, setTitleError] = useState('');
+  const [dateError, setDateError] = useState<string | null>(null);
 
   // Reset form or load values when modal opens
   useEffect(() => {
@@ -55,15 +56,44 @@ export const TodoModal: React.FC<TodoModalProps> = ({
         setDueDate(null);
       }
       setTitleError('');
+      setDateError(null);
     }
   }, [isOpen, mode, initialValues]);
 
+  const validateDate = (date: Date | null) => {
+    if (!date) return null;
+
+    // Check for obviously invalid dates
+    if (isNaN(date.getTime())) {
+      return 'Invalid date format';
+    }
+
+    // Optional: prevent dates too far in the past
+    const oneYearAgo = new Date();
+    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+
+    if (date < oneYearAgo) {
+      return 'Due date cannot be more than a year in the past';
+    }
+
+    return null;
+  };
+
   const validateForm = () => {
+    let isValid = true;
+
     if (!title.trim()) {
       setTitleError('Title is required');
-      return false;
+      isValid = false;
     }
-    return true;
+
+    const dueDateValidationError = validateDate(dueDate);
+    if (dueDateValidationError) {
+      setDateError(dueDateValidationError);
+      isValid = false;
+    }
+
+    return isValid;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -132,11 +162,16 @@ export const TodoModal: React.FC<TodoModalProps> = ({
             <DatePicker
               label="Due Date (Optional)"
               value={dueDate}
-              onChange={newValue => setDueDate(newValue)}
+              onChange={newValue => {
+                setDueDate(newValue);
+                setDateError(validateDate(newValue));
+              }}
               slotProps={{
                 textField: {
                   fullWidth: true,
                   margin: 'normal',
+                  error: !!dateError,
+                  helperText: dateError,
                   inputProps: {
                     'data-testid': 'due-date-input',
                   } as React.InputHTMLAttributes<HTMLInputElement>,
